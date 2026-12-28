@@ -1,0 +1,20 @@
+from datetime import datetime
+
+from sqlalchemy import DateTime, ForeignKey, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from database import Base
+from schema.customers import Customer
+
+
+class Activity(Base):
+    __tablename__ = "activities"
+
+    activity_id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[int] = mapped_column(ForeignKey(Customer.customer_id))
+    action: Mapped[str]
+    scenario: Mapped[str]
+    why: Mapped[str]
+    # planned, waiting_for_approval, sent or failed
+    status: Mapped[str] = mapped_column(default="planned")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
