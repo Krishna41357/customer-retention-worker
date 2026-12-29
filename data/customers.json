@@ -1,0 +1,9 @@
+[
+  {"name": "Ravi", "phone": "5550000001", "opted_out": false},
+  {"name": "Sunita", "phone": "5550000002", "opted_out": false},
+  {"name": "Imran", "phone": "5550000003", "opted_out": false},
+  {"name": "Meena", "phone": "5550000004", "opted_out": false},
+  {"name": "Arjun", "phone": "5550000005", "opted_out": true},
+  {"name": "Kavita", "phone": "5550000006", "opted_out": false},
+  {"name": "Deepak", "phone": "5550000007", "opted_out": false}
+]

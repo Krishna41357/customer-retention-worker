@@ -1,0 +1,25 @@
+[
+  {"phone": "5550000001", "items": "Rice 5kg, Dal 1kg", "amount": "480.00", "paid_status": "paid", "days_ago": 24},
+  {"phone": "5550000001", "items": "Milk 2L, Bread", "amount": "165.00", "paid_status": "paid", "days_ago": 12},
+  {"phone": "5550000001", "items": "Atta 5kg, Sugar 1kg", "amount": "310.00", "paid_status": "paid", "days_ago": 3},
+
+  {"phone": "5550000002", "items": "Atta 10kg, Oil 1L", "amount": "620.00", "paid_status": "paid", "days_ago": 75},
+  {"phone": "5550000002", "items": "Rice 5kg, Tea 250g", "amount": "540.00", "paid_status": "paid", "days_ago": 65},
+  {"phone": "5550000002", "items": "Dal 2kg, Sugar 2kg", "amount": "390.00", "paid_status": "paid", "days_ago": 55},
+  {"phone": "5550000002", "items": "Oil 2L, Soap", "amount": "450.00", "paid_status": "paid", "days_ago": 45},
+
+  {"phone": "5550000003", "items": "Rice 10kg, Oil 2L", "amount": "980.00", "paid_status": "paid", "days_ago": 90},
+  {"phone": "5550000003", "items": "Atta 5kg, Dal 1kg", "amount": "430.00", "paid_status": "paid", "days_ago": 75},
+  {"phone": "5550000003", "items": "Tea 250g, Biscuits", "amount": "190.00", "paid_status": "paid", "days_ago": 60},
+
+  {"phone": "5550000004", "items": "Milk 2L, Sugar 1kg", "amount": "175.00", "paid_status": "paid", "days_ago": 68},
+  {"phone": "5550000004", "items": "Rice 10kg, Atta 5kg, Oil 1L", "amount": "1150.00", "paid_status": "credit", "days_ago": 50},
+
+  {"phone": "5550000005", "items": "Soap, Shampoo", "amount": "240.00", "paid_status": "paid", "days_ago": 105},
+  {"phone": "5550000005", "items": "Rice 5kg, Dal 1kg", "amount": "480.00", "paid_status": "paid", "days_ago": 90},
+
+  {"phone": "5550000006", "items": "Atta 5kg, Milk 1L", "amount": "320.00", "paid_status": "paid", "days_ago": 54},
+  {"phone": "5550000006", "items": "Oil 1L, Tea 500g", "amount": "410.00", "paid_status": "paid", "days_ago": 40},
+
+  {"phone": "5550000007", "items": "Biscuits, Tea 250g", "amount": "185.00", "paid_status": "paid", "days_ago": 70}
+]

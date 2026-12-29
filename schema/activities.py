@@ -15,6 +15,8 @@ class Activity(Base):
     action: Mapped[str]
     scenario: Mapped[str]
     why: Mapped[str]
-    # planned, waiting_for_approval, sent or failed
+    # Message text the owner approves, empty when the action sends nothing
+    draft: Mapped[str | None]
+    # planned, waiting_for_approval, needs_owner, sent, skipped, opted_out, rejected or failed
     status: Mapped[str] = mapped_column(default="planned")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
