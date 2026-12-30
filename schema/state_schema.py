@@ -13,11 +13,15 @@ class AgentState(TypedDict):
     messages: list[dict]
     # The agent's past decisions, oldest first
     activities: list[dict]
+    # Newest activity when the run started, so act can tell if it already ran
+    last_activity_id: int
     # Why route stopped the run, empty when it should go on
     skip_reason: str
     # Chosen by think: a tool name and the values it needs
     action: str
     tool_args: dict
+    # Set by act: done, try_again, owner or failed
+    result: str
     # Filled when a guardrail refuses, so think can try again
     feedback: str
     attempts: int

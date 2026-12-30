@@ -13,6 +13,7 @@ def has_recent_activity(db, customer_id, days=7):
         db.query(Activity)
         .filter(
             Activity.customer_id == customer_id,
+            Activity.status != "failed",  # Nothing reached the customer, so try again
             # A draft still waiting for the owner counts, however old it is
             or_(Activity.created_at > cutoff, Activity.status == "waiting_for_approval"),
         )
@@ -40,7 +41,7 @@ def has_new_reply(db, customer_id):
     )
     last_activity = (
         db.query(func.max(Activity.created_at))
-        .filter(Activity.customer_id == customer_id)
+        .filter(Activity.customer_id == customer_id, Activity.status != "failed")
         .scalar()
     )
     if last_reply is None:
@@ -57,6 +58,15 @@ def save_activity(db, customer_id, action, scenario, why, status, draft=None):
         status=status,
         draft=draft,
     ))
+
+
+def get_last_activity_id(db, customer_id):
+    last_id = (
+        db.query(func.max(Activity.activity_id))
+        .filter(Activity.customer_id == customer_id)
+        .scalar()
+    )
+    return last_id or 0
 
 
 def get_activities(db, customer_id, limit=5):

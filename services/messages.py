@@ -1,4 +1,7 @@
+from sqlalchemy import func
+
 from schema.messages import Message
+from schema.orders import Order
 from services.customers import get_customer
 
 
@@ -10,6 +13,27 @@ def get_messages(db, customer_id):
         .all()
     )
     return [{"role": row.role, "content": row.content} for row in rows]
+
+
+def count_unanswered(db, customer_id):
+    # Messages we sent since the customer last replied or ordered
+    last_reply = (
+        db.query(func.max(Message.created_at))
+        .filter(Message.customer_id == customer_id, Message.role == "user")
+        .scalar()
+    )
+    last_order = (
+        db.query(func.max(Order.ordered_at))
+        .filter(Order.customer_id == customer_id)
+        .scalar()
+    )
+    sent = db.query(Message).filter(
+        Message.customer_id == customer_id, Message.role == "assistant"
+    )
+    for last_contact in (last_reply, last_order):
+        if last_contact is not None:
+            sent = sent.filter(Message.created_at > last_contact)
+    return sent.count()
 
 
 def save_reply(db, customer_id, text):

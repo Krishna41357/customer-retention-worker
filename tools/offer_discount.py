@@ -1,4 +1,5 @@
 from database import SessionLocal
+from guardrails.message_text import check_text
 from services.activities import save_activity
 from services.customers import get_customer
 
@@ -11,8 +12,10 @@ def offer_discount(customer_id, text, offer_code, scenario, why):
     if offer_code not in OFFERS:
         raise ValueError("Offer is not allowed")
 
-    # The code writes the discount line, so the AI can't change the percent
-    draft = f"{text} Use code {offer_code} for {OFFERS[offer_code]}% off your next order."
+    # The code writes the discount line. It needs no translation, so it fits any language
+    percent = OFFERS[offer_code]
+    draft = f"{text}\n{offer_code} → {percent}% OFF"
+    check_text(draft, offer_code, percent)
 
     with SessionLocal() as db:
         if get_customer(db, customer_id).opted_out:
