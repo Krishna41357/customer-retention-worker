@@ -1,0 +1,68 @@
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import func
+
+from schema.messages import Message
+from schema.orders import Order
+from services.customers import get_all_statuses
+
+RECOVERY_WINDOW = timedelta(days=30)
+CHURN_PERIOD = timedelta(days=30)
+
+
+def percent(part, total):
+    return round(100 * part / total, 1) if total else None  # None: nobody to measure
+
+
+def get_churn(db):
+    """Follow the same customers from 30 days ago until now. New customers are counted apart."""
+    start = datetime.now(timezone.utc) - CHURN_PERIOD
+    before = {c["customer_id"]: c["status"] for c in get_all_statuses(db, as_of=start)}
+    now = {c["customer_id"]: c["status"] for c in get_all_statuses(db)}
+
+    # at_risk customers are still ours, only inactive ones are lost
+    buying = [i for i, status in before.items() if status != "inactive"]
+    lost = [i for i, status in before.items() if status == "inactive"]
+    churned = sum(now[i] == "inactive" for i in buying)
+    won_back = sum(now[i] != "inactive" for i in lost)
+    return {
+        "buying_at_start": len(buying),
+        "churned": churned,
+        "churn_percent": percent(churned, len(buying)),
+        "retention_percent": percent(len(buying) - churned, len(buying)),
+        "lost_at_start": len(lost),
+        "won_back": won_back,
+        "win_back_percent": percent(won_back, len(lost)),
+        "new_customers": len(now) - len(before),
+    }
+
+
+def get_recovery(db):
+    """Contacted customers who ordered within 30 days of our first message."""
+    first_sent = dict(
+        db.query(Message.customer_id, func.min(Message.created_at))
+        .filter(Message.role == "assistant")
+        .group_by(Message.customer_id)
+        .all()
+    )
+    orders = [
+        order
+        for order in db.query(Order).filter(Order.customer_id.in_(first_sent)).all()
+        if first_sent[order.customer_id]
+        < order.ordered_at
+        <= first_sent[order.customer_id] + RECOVERY_WINDOW
+    ]
+    recovered = {order.customer_id for order in orders}
+
+    # Only customers whose 30 days are over count in the rate, whether they ordered or not.
+    # Counting quick orders before then would make the rate look too high
+    cutoff = datetime.now(timezone.utc) - RECOVERY_WINDOW
+    finished = {i for i, sent_at in first_sent.items() if sent_at <= cutoff}
+    return {
+        "contacted": len(first_sent),
+        "recovered_so_far": len(recovered),
+        "recovered_revenue": str(sum(order.amount for order in orders)),
+        "finished_30_days": len(finished),
+        "finished_and_recovered": len(finished & recovered),
+        "recovery_percent": percent(len(finished & recovered), len(finished)),
+    }
