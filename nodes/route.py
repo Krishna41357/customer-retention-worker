@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.no_reply import stop_if_no_reply
 from schema.state_schema import AgentState
 from services.activities import (

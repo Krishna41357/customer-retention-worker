@@ -2,7 +2,7 @@ from pydantic import BaseModel
 
 from guardrails.message_text import check_text
 from guardrails.system import SHOP_GUIDE
-from llm import ask_small_model
+from core.llm import ask_small_model
 
 
 class CheckFailed(Exception):

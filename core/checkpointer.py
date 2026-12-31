@@ -2,7 +2,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-from database import DATABASE_URL
+from core.database import DATABASE_URL
 
 pool = ConnectionPool(
     DATABASE_URL,

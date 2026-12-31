@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.escalation import check_escalation
 from services.activities import save_activity
 from services.customers import get_customer

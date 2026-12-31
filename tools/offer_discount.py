@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.message_text import check_text
 from services.activities import save_activity
 from services.customers import get_customer

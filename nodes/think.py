@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from guardrails.system import SCENARIOS, SYSTEM_PROMPT
-from llm import ask_small_model, ask_strong_model
+from core.llm import ask_small_model, ask_strong_model
 from schema.state_schema import AgentState
 from tools.offer_discount import OFFERS
 

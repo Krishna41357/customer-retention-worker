@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.opt_out import check_opt_out
 from services.activities import get_waiting, reject, save_activity
 from services.customers import opt_out

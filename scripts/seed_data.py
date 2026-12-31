@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from database import SessionLocal
+from core.database import SessionLocal
 from schema.customers import Customer
 from schema.orders import Order
 

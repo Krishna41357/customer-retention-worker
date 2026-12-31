@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.output import check_output
 from services.activities import save_activity
 from services.messages import send_message

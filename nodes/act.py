@@ -1,4 +1,4 @@
-from database import SessionLocal
+from core.database import SessionLocal
 from guardrails.output import CheckFailed
 from schema.state_schema import AgentState
 from services.activities import get_last_activity_id, save_activity

@@ -1,5 +1,5 @@
-from checkpointer import checkpointer, pool
-from database import Base, engine
+from core.checkpointer import checkpointer, pool
+from core.database import Base, engine
 from schema import activities, customers, messages, orders
 
 Base.metadata.create_all(engine)

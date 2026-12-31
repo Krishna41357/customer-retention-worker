@@ -1,6 +1,6 @@
 from langgraph.graph import END, START, StateGraph
 
-from checkpointer import checkpointer
+from core.checkpointer import checkpointer
 from nodes.act import act
 from nodes.route import route
 from nodes.think import think
