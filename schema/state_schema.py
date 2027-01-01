@@ -13,6 +13,8 @@ class AgentState(TypedDict):
     messages: list[dict]
     # The agent's past decisions, oldest first
     activities: list[dict]
+    # What brought customers back before, across all customers
+    what_worked: list[dict]
     # Newest activity when the run started, so act can tell if it already ran
     last_activity_id: int
     # Why route stopped the run, empty when it should go on
