@@ -59,6 +59,10 @@ The worker does not stay at one level. It becomes more independent in two ways a
 
 Both start from zero: with no history, the owner approves every discount and the AI follows the shop guide alone.
 
+## Architecture
+
+Plain code decides who to contact and when, the AI decides why they left and what to say, and the owner decides discounts and sensitive cases. The diagrams, data model, failure handling and design choices are in [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Setup
 
 **You need:** Python 3.10 or newer, a Postgres database (a free [Neon](https://neon.tech) one works) and an [OpenRouter](https://openrouter.ai) key with a little credit. A [LangSmith](https://smith.langchain.com) key is optional.
