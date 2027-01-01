@@ -17,7 +17,7 @@ from nodes.think import think
 from tools.offer_discount import OFFERS, add_offer
 
 FOLDER = Path(__file__).parent
-AT_ONCE = 5
+AT_ONCE = 2  # OpenRouter refuses more at once when credit is low
 CHECKS = ["tool", "answer", "guardrails", "rubbish", "orders", "offer", "names"]
 # Dollars per 1M tokens (input, output) on OpenRouter, 1 January 2027
 PRICES = {

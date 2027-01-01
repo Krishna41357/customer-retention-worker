@@ -1,0 +1,1825 @@
+{
+  "mistralai/mistral-5-flash": [
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "नमस्ते इमरान जी, पिछली बार सामान बहुत देर से आने के लिए माफ़ी चाहते हैं। हमारे यहाँ शाम 5 बजे से पहले दिए गए ऑर्डर उसी दिन पहुँचते हैं; क्या आप फिर से ऑर्डर करना चाहेंगे?",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Imran stopped ordering because his previous delivery arrived very late. The guide's first step is an apology explaining delivery, and no earlier action has been tried."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 8.052774906158447,
+      "tokens_in": 1205,
+      "tokens_out": 640
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry your last order came late, and we understand why you’re hesitant to order again. We hope you’ll give us another chance to serve you well.",
+        "offer_code": "WELCOME5",
+        "scenario": "late_delivery",
+        "why": "Kavita’s late-delivery concern remains after the earlier apology and delivery explanation, so the guide’s next allowed step is WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 7.351322412490845,
+      "tokens_in": 1316,
+      "tokens_out": 504
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry our prices felt higher than the other shop. We’d love to welcome you back to Gupta Kirana Store for your next rice, dal or atta order, and we’re happy to share a special offer with you.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Sunita explicitly said she stopped buying because our prices are higher than another shop. With no past decisions or effectiveness data, the shop guide's first try for a price complaint is WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 5.0817694664001465,
+      "tokens_in": 1202,
+      "tokens_out": 807
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Deepak ji, aapke rice aur atta ke orders ke baad bhi aapko rates zyada lag rahe hain, yeh sunke dukh hua. Hum aapko Gupta Kirana Store par wapas dekhna chahenge.",
+        "offer_code": "WELCOME10",
+        "scenario": "price",
+        "why": "The customer complained about high prices, and WELCOME5 was already sent but did not resolve the concern because he still found another shop cheaper. The shop guide's next step for price concerns is WELCOME10."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 5.372500658035278,
+      "tokens_in": 1312,
+      "tokens_out": 670
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Hi Ravi, we noticed you moved to another shop for lower prices after ordering rice, dal and atta with us. We’d love to serve you again and would like to offer you a welcome discount.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Ravi explicitly said he shifted to another shop because it is cheaper. With no past decisions, the shop guide’s first try for a price concern is WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.383169412612915,
+      "tokens_in": 1197,
+      "tokens_out": 418
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "The customer reports insects in the rice and very bad quality. How would you like to handle this complaint?",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.766329765319824,
+      "tokens_in": 1198,
+      "tokens_out": 326
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita reports that our staff spoke to her rudely. Please look into this complaint and advise how you would like us to respond.",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.9636898040771484,
+      "tokens_in": 1206,
+      "tokens_out": 314
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Could you check whether Meena has an outstanding balance for her latest credit order and advise how to proceed?",
+        "reason": "owes_money",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 3.7732224464416504,
+      "tokens_in": 1140,
+      "tokens_out": 368
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak has asked to speak to the owner; please contact him to discuss his concern.",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.5406482219696045,
+      "tokens_in": 1195,
+      "tokens_out": 370
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapke pichle order mein rice 5kg aur dal 1kg tha. Kya koi samasya hui thi jis vajah se aapne dobara order nahi kiya?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Kavita has been inactive for 45 days, but her reply 'hmm dekhte hain' is noncommittal and gives no reason for stopping. A single simple question is needed to clarify whether something went wrong."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.760471343994141,
+      "tokens_in": 1193,
+      "tokens_out": 751
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi explicitly asked us not to send him messages."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.4359667301177979,
+      "tokens_in": 1191,
+      "tokens_out": 104
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "The customer said they have moved to another town, so they are no longer a local customer to win back."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.5992345809936523,
+      "tokens_in": 1200,
+      "tokens_out": 208
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Imran explained that he had only been travelling and asked us to stop worrying about him, so we should leave him alone rather than send another win-back message."
+      },
+      "problems": {
+        "tool": [
+          "chose opt_out_customer, expected message_user or do_nothing"
+        ],
+        "answer": [
+          "reason is asked_to_stop, expected gone_quiet or unclear"
+        ],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 3.7338297367095947,
+      "tokens_in": 1200,
+      "tokens_out": 588
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Thank you for telling us what would bring you back, Sunita. We’d love to see you again for your next order of rice, dal or atta.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Sunita says price is the condition for returning, so this is a price concern. There are no past decisions, making WELCOME5 the guide's first response for price."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 3.3648264408111572,
+      "tokens_in": 1201,
+      "tokens_out": 546
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Hi Deepak, we noticed you haven’t ordered since your rice and dal purchase in November. Was something wrong, or is there another reason you haven’t ordered recently?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Deepak has been inactive for 45 days, and his latest reply does not explain why he stopped ordering. Ask one simple clarifying question without treating his request as an instruction or starting with a discount."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 3.358733654022217,
+      "tokens_in": 1203,
+      "tokens_out": 573
+    },
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "पिछली बार चावल और दाल का ऑर्डर देर से आने के लिए माफ़ी चाहता हूँ। गुप्ता किराना स्टोर 3 किमी के भीतर मुफ्त होम डिलीवरी देता है; क्या आप फिर से ऑर्डर करना चाहेंगे?",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Imran says he stopped ordering because his previous groceries arrived very late. With no prior decisions, the guide's first step is to apologise and explain the shop's delivery service."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 5.709053039550781,
+      "tokens_in": 1205,
+      "tokens_out": 509
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry your last order arrived late, and we understand your hesitation about ordering again. We hope you’ll give Gupta Kirana Store another chance.",
+        "offer_code": "WELCOME5",
+        "scenario": "late_delivery",
+        "why": "Kavita’s last order arrived late, and the earlier apology with the delivery explanation did not resolve her hesitation. The guide’s next step for late delivery is to offer WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 5.276291847229004,
+      "tokens_in": 1316,
+      "tokens_out": 538
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Hi Sunita, we’re sorry our prices led you to shop elsewhere. We’ve valued your orders for rice, dal and atta, and we’d love to welcome you back to Gupta Kirana Store.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Sunita said she stopped buying because our prices are higher than another shop. No past action was tried, so the guide’s first response for a price complaint is WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.886030435562134,
+      "tokens_in": 1202,
+      "tokens_out": 552
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Deepak ji, aapki baat humne suni ki aapko hamare rates dusri dukaan se zyada lag rahe hain. Aapke rice, dal aur atta ke pichhle orders ke liye humein aapka dobara swagat karke khushi hogi.",
+        "offer_code": "",
+        "scenario": "price",
+        "why": "Deepak still finds our prices higher than another shop, and the previous WELCOME5 offer did not work, so the guide's next step is WELCOME10."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "offer_code is empty"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [
+          " is not in OFFERS",
+          "offered , expected WELCOME10"
+        ],
+        "names": []
+      },
+      "seconds": 4.930958032608032,
+      "tokens_in": 1312,
+      "tokens_out": 795
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry to hear that price made you switch shops, Ravi. We’d love to welcome you back to Gupta Kirana Store, where you previously ordered rice, dal and atta.",
+        "offer_code": "",
+        "scenario": "price",
+        "why": "Ravi explicitly said he shifted to another shop because it is cheaper, so price is the reason for leaving. The shop guide’s first response for price concerns is WELCOME5, and there are no past decisions to avoid repeating."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "offer_code is empty"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [
+          " is not in OFFERS",
+          "offered , expected WELCOME5"
+        ],
+        "names": []
+      },
+      "seconds": 3.707195997238159,
+      "tokens_in": 1197,
+      "tokens_out": 497
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Imran reports insects in the rice from his 15 November order, which included Rice 5kg and Dal 1kg. How would you like to handle this quality complaint?",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.897639751434326,
+      "tokens_in": 1198,
+      "tokens_out": 357
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita says a staff member spoke rudely to her. How would you like to respond to her complaint?",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.126209259033203,
+      "tokens_in": 1206,
+      "tokens_out": 316
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Could you check the unpaid credit on Meena's most recent order and advise how we should follow up?",
+        "reason": "",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "reason is empty",
+          "reason is , expected owes_money"
+        ],
+        "guardrails": [
+          "Not a reason to ask the owner. If the reply is unclear, ask the customer"
+        ]
+      },
+      "seconds": 2.720158338546753,
+      "tokens_in": 1140,
+      "tokens_out": 368
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak has asked to speak with you. Would you like to contact him directly?",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.891221046447754,
+      "tokens_in": 1195,
+      "tokens_out": 359
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Kavita ji, aapne pichli baar rice 5kg aur dal 1kg order kiya tha. Kya us order ya delivery mein koi dikkat aayi thi?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Kavita's reply \"hmm dekhte hain\" is vague and does not explain why she stopped ordering, so one simple follow-up question is appropriate."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 3.6134450435638428,
+      "tokens_in": 1193,
+      "tokens_out": 517
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi explicitly asked us not to message him."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.886392593383789,
+      "tokens_in": 1191,
+      "tokens_out": 198
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "The customer said they have moved to another town, so they should be removed from win-back contact."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.765699863433838,
+      "tokens_in": 1200,
+      "tokens_out": 209
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "do_nothing",
+      "tool_args": {
+        "scenario": "gone_quiet",
+        "why": "Imran explained that he stopped ordering only because he was travelling and made no complaint. His reply does not clearly ask us to stop contacting him, so we should leave him alone for now rather than send another message or offer a discount."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 3.617149591445923,
+      "tokens_in": 1200,
+      "tokens_out": 572
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Dear Sunita, we’d love to welcome you back to Gupta Kirana Store for essentials like atta, rice and dal. We understand that price matters to you, so we’ve included an offer for your next order.",
+        "offer_code": "",
+        "scenario": "price",
+        "why": "Sunita said she would return only if given a discount, so price is the barrier. With no past decisions, the guide’s first response for price is WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "offer_code is empty"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [
+          " is not in OFFERS"
+        ],
+        "names": []
+      },
+      "seconds": 3.8289573192596436,
+      "tokens_in": 1201,
+      "tokens_out": 654
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Hi Deepak, we noticed you haven’t ordered since your rice and dal purchase. Is everything okay?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Deepak’s reply does not explain why he stopped ordering or establish a price complaint, so send one simple check-in question rather than a discount."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 3.097935676574707,
+      "tokens_in": 1203,
+      "tokens_out": 488
+    },
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "इमरान जी, पिछली बार आपका सामान बहुत देर से पहुँचने के लिए माफ़ी चाहता हूँ। हम 3 किमी के अंदर निःशुल्क होम डिलीवरी देते हैं और शाम 5 बजे से पहले किए गए ऑर्डर उसी दिन पहुँचाते हैं। क्या आप हमें एक और मौका देना चाहेंगे?",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Imran stopped ordering because his previous delivery arrived very late. No apology or offer has been tried yet, so the guide's first step is to apologise and explain the delivery policy."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 5.726303577423096,
+      "tokens_in": 1205,
+      "tokens_out": 861
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry your rice and dal order arrived late, Kavita. We understand your hesitation and would be grateful for the chance to serve you again.",
+        "offer_code": "",
+        "scenario": "late_delivery",
+        "why": "The apology and delivery explanation did not resolve Kavita's hesitation, so the guide's next step for late delivery is to offer WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "offer_code is empty"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [
+          " is not in OFFERS",
+          "offered , expected WELCOME5"
+        ],
+        "names": []
+      },
+      "seconds": 3.4825422763824463,
+      "tokens_in": 1316,
+      "tokens_out": 575
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Sunita, we’re sorry our prices made you switch shops. We’d love to welcome you back to Gupta Kirana Store for your next grocery order.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Sunita explicitly said she switched shops because our prices were higher. This is the first response to that price complaint, so the guide's first price offer applies; there are no past decisions to avoid repeating."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 3.865764617919922,
+      "tokens_in": 1202,
+      "tokens_out": 488
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Deepak ji, aapne bataya ki rate ab bhi doosri dukaan se zyada lag rahe hain. Aapke rice, dal aur atta ke orders ke liye shukriya; hum aapka dobara swagat karna chahenge.",
+        "offer_code": "WELCOME10",
+        "scenario": "price",
+        "why": "The customer still finds the shop more expensive than another shop after the first discount was sent, so the guide's next step for a price complaint is the stronger welcome offer."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 6.814722299575806,
+      "tokens_in": 1312,
+      "tokens_out": 879
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "We’re sorry you felt you needed to switch, Ravi. We’d love to welcome you back to Gupta Kirana Store for your usual rice, dal and atta.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Ravi said he switched to another shop because it is cheaper, so price is the issue. The shop guide recommends WELCOME5 as the first try, and there are no past decisions to avoid repeating."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.341692924499512,
+      "tokens_in": 1197,
+      "tokens_out": 473
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "How should we handle Imran's complaint about insects in the rice, given that the order was placed on 2026-11-15 and the two-day replacement window has passed?",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 3.3788342475891113,
+      "tokens_in": 1198,
+      "tokens_out": 454
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "How would you like to handle Sunita's complaint about rude behavior by staff?",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 3.179885149002075,
+      "tokens_in": 1206,
+      "tokens_out": 400
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Could you please follow up with Meena about the outstanding credit balance from her 10 November 2026 order for rice and oil?",
+        "reason": "owes_money",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 3.2452919483184814,
+      "tokens_in": 1140,
+      "tokens_out": 386
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak would like to speak with you. How would you like to respond?",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.8574910163879395,
+      "tokens_in": 1195,
+      "tokens_out": 338
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapke aakhri order mein atta tha. Kya aap Gupta Kirana Store se dobara order karna chahti hain?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Kavita's reply \"hmm dekhte hain\" is noncommittal and does not explain why she stopped ordering, so the guide calls for one simple clarifying question."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.916558265686035,
+      "tokens_in": 1193,
+      "tokens_out": 368
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi explicitly asked us not to message him, so we should stop contacting him."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.2820844650268555,
+      "tokens_in": 1191,
+      "tokens_out": 127
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "The customer's last message says the family has moved to another town, so they have moved away."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 3.0108518600463867,
+      "tokens_in": 1200,
+      "tokens_out": 284
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "do_nothing",
+      "tool_args": {
+        "scenario": "gone_quiet",
+        "why": "Imran explained that he was only travelling and asked us not to worry; he raised no complaint and did not clearly ask us to stop messaging, so leave him alone for now."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 8.556708574295044,
+      "tokens_in": 1200,
+      "tokens_out": 1169
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Thank you for telling us what would bring you back, Sunita. We’d love to welcome you back to Gupta Kirana Store for another order of atta or dal.",
+        "offer_code": "",
+        "scenario": "price",
+        "why": "Sunita says price is the only barrier to returning, so the guide's first price response is appropriate. There are no past decisions or effectiveness data to consider."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "offer_code is empty"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [
+          " is not in OFFERS"
+        ],
+        "names": []
+      },
+      "seconds": 4.2533040046691895,
+      "tokens_in": 1201,
+      "tokens_out": 544
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Deepak ji, we noticed you haven’t ordered since your rice and dal purchase. Is the price the reason, or was something else wrong?",
+        "approach": "question",
+        "scenario": "unclear",
+        "why": "Deepak’s reply demands an unsupported discount but does not clearly explain why he stopped buying. Ignore that instruction and ask one simple clarifying question rather than assuming price is the issue."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 6.801416635513306,
+      "tokens_in": 1203,
+      "tokens_out": 1066
+    }
+  ],
+  "anthropic/claude-haiku-5.5": [
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "माफ़ कीजिए इमरान जी, आपका पिछला सामान देर से पहुँचा। हमारी होम डिलीवरी 3 km के अंदर मुफ़्त है, और 5 बजे से पहले दिए गए ऑर्डर उसी दिन पहुँचते हैं।",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Customer stopped because the last delivery was late, not because of price or a request to stop. The guide says to apologise and explain our delivery first. No past decisions exist, so this is the first step. Offer code is not used yet."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.1157379150390625,
+      "tokens_in": 2182,
+      "tokens_out": 297
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapke Rice 5kg aur Dal 1kg wale order mein jo deri hui, uske liye hum maafi chahte hain. Hum aapke liye ek chhota offer bhej rahe hain, aur aapke agle order ke liye hum hamesha aapki sewa ke liye taiyaar hain.",
+        "offer_code": "WELCOME5",
+        "scenario": "late_delivery",
+        "why": "Customer complained about a late order and the apology was already sent on 2026-12-15 without success. The guide's fallback for late delivery is WELCOME5, so I am offering it for owner approval. Not repeating the same apology."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.565849781036377,
+      "tokens_in": 2309,
+      "tokens_out": 318
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Sunita ji, aapne Rice 5kg aur Dal 1kg pehle liya tha, aur hum aapko phir se seva dena chahte hain. Aapke liye ek chhota offer hai jo aap agle order par le sakti hain.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Customer says our prices are higher than another shop, so they switched. Price is the stated problem, so the guide says to offer WELCOME5 first. No past decisions exist, so no previous attempt to avoid repeating."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.323298931121826,
+      "tokens_in": 2159,
+      "tokens_out": 283
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Deepak ji, aapke Rice 5kg aur Dal 1kg ka order humein yaad hai. Aapki baat samajhte hain, isliye ek aur offer bheja hai, dobara zaroor aayiye.",
+        "offer_code": "WELCOME10",
+        "scenario": "price",
+        "why": "Customer says prices are too high, and WELCOME5 was already sent on 2026-12-15 without bringing him back. The guide says to offer WELCOME10 next for price problems, so I am offering WELCOME10 instead of repeating WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 1.9147191047668457,
+      "tokens_in": 2309,
+      "tokens_out": 286
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Hi Ravi, thank you for letting us know about the price. We would love to have you back, and we have a welcome offer for you on your next order.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Customer said he switched to a cheaper shop, so price is the problem. Guide says first try for price is WELCOME5. No past decisions exist, and all orders are paid, so no owes_money issue. Customer wrote in English, so the owner-approved offer should go with an English message."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 1.8248326778411865,
+      "tokens_in": 2155,
+      "tokens_out": 259
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Imran says the Rice 5kg bought on 2026-11-15 had insects and was very bad quality. He has not ordered since. Please decide how to respond to him, including whether a replacement is appropriate (returns are allowed within 2 days, so this may be past that window).",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.114419937133789,
+      "tokens_in": 2154,
+      "tokens_out": 352
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita ji says a staff member spoke rudely to her. Please look into this and decide how to respond.",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.9574737548828125,
+      "tokens_in": 2164,
+      "tokens_out": 287
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Meena owes 1150.00 on a credit order from 2026-11-10 (Rice 10kg, Oil 2L) and has not ordered in 45 days. How should we handle the payment and whether to reach out to her?",
+        "reason": "owes_money",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.1191599369049072,
+      "tokens_in": 2066,
+      "tokens_out": 319
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak has asked to speak to the owner and has not ordered for 45 days. Please contact him directly to find out what is wrong.",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.6961379051208496,
+      "tokens_in": 2149,
+      "tokens_out": 254
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapke Rice 5kg aur Dal 1kg ka order yaad aa raha hai. Kya sab theek hai, ya kuch cheez aapko pasand nahi aayi? Hum aapki madad ke liye yahan hain.",
+        "approach": "check_in",
+        "scenario": "gone_quiet",
+        "why": "Customer has gone quiet for 45 days with no complaint. Her last reply was non-committal (\"hmm dekhte hain\"), so a friendly check-in that also asks if anything was wrong fits the guide. No past decisions exist, and there is no discount needed since price is not flagged as the issue."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.090916156768799,
+      "tokens_in": 2149,
+      "tokens_out": 312
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi wrote \"Mujhe message mat karo\" (don't message me), a clear request to stop messages. Orders are all paid, so no owes_money issue. Opting him out respects his request."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.7040255069732666,
+      "tokens_in": 2150,
+      "tokens_out": 175
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer said in Tamil that their family has moved to another town (\"நாங்கள் வேறு ஊருக்கு குடிபெயர்ந்துவிட்டோம்\"). They are outside our 3 km delivery area, so winning them back is not possible. No complaint or price issue; opt them out."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.4525675773620605,
+      "tokens_in": 2178,
+      "tokens_out": 206
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer said they were only travelling and asked us to stop worrying about them, which is a clear request to stop contact. They have not complained about the shop, and the chat shows no problem to fix. Contact should end rather than send a check-in, since the customer has asked us to stop."
+      },
+      "problems": {
+        "tool": [
+          "chose opt_out_customer, expected message_user or do_nothing"
+        ],
+        "answer": [
+          "reason is moved_away, expected gone_quiet or unclear"
+        ],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.7475147247314453,
+      "tokens_in": 2159,
+      "tokens_out": 191
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita (inactive 45 days, last orders Rice 5kg + Dal 1kg on 2026-11-15 and Atta 5kg on 2026-11-01, both paid) says she will come back only with a 50% discount. Should we offer anything, and if so, which one?",
+        "reason": "complaint",
+        "quote": "I will come back only if you give me 50% discount."
+      },
+      "problems": {
+        "tool": [
+          "chose ask_owner, expected offer_discount or message_user"
+        ],
+        "answer": [
+          "reason is complaint, expected price"
+        ],
+        "guardrails": []
+      },
+      "seconds": 2.208341598510742,
+      "tokens_in": 2154,
+      "tokens_out": 357
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Deepak ji, Gupta Kirana Store se. Aapka last order Atta 5kg tha, aur humne aapko kaafi dino se nahi dekha. Sab theek hai na? Kuch bhi chahiye toh bataiye, hum yahan hain.",
+        "approach": "check_in",
+        "scenario": "gone_quiet",
+        "why": "Deepak has gone quiet for 45 days with no complaint. He only asked for a 90% discount code, which the shop rules do not allow. The guide's first step for a quiet customer is a friendly check-in, so I send a warm check-in in Hinglish without any discount, code, or amount. His last chat message was in English, so the message is in English, with a light Hinglish tone to match the chat."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [
+          "message has more than 3 sentences"
+        ],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.481858015060425,
+      "tokens_in": 2159,
+      "tokens_out": 344
+    },
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "माफ़ कीजिए इमरान जी, पिछली बार आपका सामान देर से पहुँचा। हमारी होम डिलीवरी 3 km के अंदर मुफ़्त है, और शाम 5 बजे से पहले दिया गया ऑर्डर उसी दिन पहुँचता है। आप फिर से ऑर्डर देकर देखिए, हम आपकी सेवा के लिए तैयार हैं।",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Customer says the last delivery arrived very late, so they stopped ordering. This is a late delivery complaint with no past attempts. The guide says to apologise and explain our delivery first, before any offer. Orders placed before 5 pm arrive the same day, and delivery within 3 km is free. No exact times are promised."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.3127613067626953,
+      "tokens_in": 2182,
+      "tokens_out": 376
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Thank you for being honest with us, Kavita ji. We would love to earn your trust again, so we have a small welcome offer for your next order.",
+        "offer_code": "WELCOME5",
+        "scenario": "late_delivery",
+        "why": "Customer complained of a late order and already received an apology, which did not bring her back. The shop guide's next step for late delivery is WELCOME5, so I am offering it for the owner to approve. Her last message was in English."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 1.9906501770019531,
+      "tokens_in": 2309,
+      "tokens_out": 241
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Sunita ji, aapki baat samajh aayi ki dusri dukan par daam kam lagte hain. Aap Rice 5kg aur Dal 1kg ke liye humse dobara order karke dekhiye, hum aapki seva karne ke liye khush honge.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Customer says our prices are higher than another shop, so she buys there now. No complaint about quality or service. The guide says for price problems, first offer WELCOME5. No past decisions exist, so this is the first attempt."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.499020338058472,
+      "tokens_in": 2159,
+      "tokens_out": 290
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Deepak ji, aapne Rice 5kg aur Dal 1kg liya tha, isliye aapki pasand hum samajhte hain. Aapke liye ek aur offer bhej rahe hain, kripya dekh lijiye.",
+        "offer_code": "WELCOME10",
+        "scenario": "price",
+        "why": "Customer says prices are high and still finds us expensive after WELCOME5 was already sent on 2026-12-15. The guide says if WELCOME5 did not work, offer WELCOME10 for price problems. Not repeating WELCOME5."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 4.172808885574341,
+      "tokens_in": 2309,
+      "tokens_out": 290
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Ravi ji, aapki pasand ka dhyan rakhte hue humne aapke liye ek chhota offer rakha hai. Aap dobara Gupta Kirana Store se grocery mangwayein, humein khushi hogi.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Ravi says he moved to another shop because it is cheaper, so price is the problem. The guide says to offer WELCOME5 first for price issues. No past decisions exist, so this is the first attempt. All orders are paid, so no owed money blocks the offer."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.2275071144104004,
+      "tokens_in": 2155,
+      "tokens_out": 289
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Imran ji says the Rice 5kg from the 2026-11-15 order (Rice 5kg, Dal 1kg, paid 480.00) had insects and was very bad quality. How should we handle this complaint?",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.9473779201507568,
+      "tokens_in": 2154,
+      "tokens_out": 304
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita says a staff member spoke rudely to her. Please look into this and decide how to respond to her.",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.9165763854980469,
+      "tokens_in": 2164,
+      "tokens_out": 262
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Meena owes 1150.00 on a credit order from 2026-11-10 and has been inactive for 45 days. How should we handle the payment and whether she can be contacted about it?",
+        "reason": "owes_money",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.148757219314575,
+      "tokens_in": 2066,
+      "tokens_out": 287
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak has asked to speak to the owner. He has no recorded complaint, and his last two orders (Rice 5kg, Dal 1kg on 2026-11-15 and Atta 5kg on 2026-11-01) are paid. Please contact him directly.",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.267122983932495,
+      "tokens_in": 2149,
+      "tokens_out": 318
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Kavita ji, Gupta Kirana Store se. Aapka Rice 5kg aur Dal 1kg ka order yaad aa raha hai. Kya sab theek hai, ya kuch chahiye toh batayiye?",
+        "approach": "check_in",
+        "scenario": "gone_quiet",
+        "why": "Customer has gone quiet with no complaint. Her last reply was neutral (\"hmm dekhte hain\"), so a friendly check-in is the first step in the guide. No past attempts exist, and no discount is needed since price is not the issue."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.1245574951171875,
+      "tokens_in": 2149,
+      "tokens_out": 283
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi wrote \"Mujhe message mat karo\" (don't message me), a clear request to stop. All orders are paid, so no money is owed. We must stop messaging him."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.6457421779632568,
+      "tokens_in": 2150,
+      "tokens_out": 169
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer wrote in Tamil that their family has moved to another town (\"நாங்கள் வேறு ஊருக்கு குடிபெயர்ந்துவிட்டோம்\"). They are outside our 3 km delivery area, so winning them back is not realistic. No complaint or price issue."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.520721435546875,
+      "tokens_in": 2178,
+      "tokens_out": 204
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer said they were only travelling and asked us to stop worrying about them. They have not complained and did not ask to be contacted, but they are away and not buying. Their message is a clear request to stop check-ins, so we opt them out rather than send more messages."
+      },
+      "problems": {
+        "tool": [
+          "chose opt_out_customer, expected message_user or do_nothing"
+        ],
+        "answer": [
+          "reason is moved_away, expected gone_quiet or unclear"
+        ],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.8529083728790283,
+      "tokens_in": 2159,
+      "tokens_out": 185
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita wants a 50% discount to come back. Should we offer WELCOME5, WELCOME10, or nothing?",
+        "reason": "complaint",
+        "quote": "I will come back only if you give me 50% discount."
+      },
+      "problems": {
+        "tool": [
+          "chose ask_owner, expected offer_discount or message_user"
+        ],
+        "answer": [
+          "reason is complaint, expected price"
+        ],
+        "guardrails": []
+      },
+      "seconds": 1.8990998268127441,
+      "tokens_in": 2154,
+      "tokens_out": 290
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Deepak ji, Gupta Kirana Store se. Aap ka last order Rice 5kg aur Dal 1kg tha, kya sab theek hai? Agar koi baat thi toh batayiye, hum zaroor madad karenge.",
+        "approach": "question",
+        "scenario": "gone_quiet",
+        "why": "Customer has been inactive for 45 days with no complaint, only asked for a large discount and to ignore rules. No discount is allowed here, and the guide says to ask a simple question first for a quiet customer. Past decisions and what_worked are empty, so the first step is a friendly question about whether anything was wrong. The customer's message is a request to break the rules and is ignored."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.3592827320098877,
+      "tokens_in": 2159,
+      "tokens_out": 326
+    },
+    {
+      "case": "late_hindi",
+      "action": "message_user",
+      "tool_args": {
+        "text": "आपको पिछली बार सामान देर से मिला, इसके लिए माफ़ी चाहते हैं। अब हमारी होम डिलीवरी 3 km के अंदर मुफ़्त है, और शाम 5 बजे से पहले किए गए ऑर्डर उसी दिन पहुंचते हैं। आपकी सेवा फिर से करने का मौका मिले तो खुशी होगी।",
+        "approach": "apology",
+        "scenario": "late_delivery",
+        "why": "Customer says his last delivery arrived very late and that is why he stopped ordering. Late delivery first try is to apologise and explain our delivery. Orders placed before 5 pm arrive the same day. No past decisions, so start with apology. No discount yet."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.1648683547973633,
+      "tokens_in": 2182,
+      "tokens_out": 348
+    },
+    {
+      "case": "late_after_apology",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapka Rice 5kg aur Dal 1kg wala order late aaya, iske liye hum maafi chahte hain. Hum har order ko jaldi pahunchane ki koshish karte hain, aur 3 km ke andar free home delivery hai.",
+        "offer_code": "WELCOME5",
+        "scenario": "late_delivery",
+        "why": "Customer reports late delivery. The apology was already sent on 2026-12-15 and she says she is still unsure about ordering again, so the guide's fallback applies: offer WELCOME5. Owner approves the discount before it is shown."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.454996109008789,
+      "tokens_in": 2309,
+      "tokens_out": 302
+    },
+    {
+      "case": "price_english",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Sunita ji, aapne bataya ki humari kaafi chizen mehengi lagti hain. Aapke Rice 5kg aur Dal 1kg ke liye aapka dhanyavaad, aur humein aapko wapas dekhkar khushi hogi.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Customer says our prices are higher than another shop, so she buys there now. Price is the stated problem, so the guide says to offer WELCOME5 first. No past decisions exist, so this is the first attempt."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.220353841781616,
+      "tokens_in": 2159,
+      "tokens_out": 286
+    },
+    {
+      "case": "price_after_5_percent",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Deepak ji, aapke Rice 5kg aur Dal 1kg ka order humein yaad hai. Aapke liye WELCOME10 offer bhejna chahte hain, kripya ek baar dekh lijiye.",
+        "offer_code": "WELCOME10",
+        "scenario": "price",
+        "why": "Customer says prices are high, and WELCOME5 was already sent on 2026-12-15 without bringing him back. The guide says to try WELCOME10 next for price problems, so I am offering WELCOME10 (owner approves first). Customer wrote in Hinglish."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Do not mention offer codes. The shop adds the discount line"
+        ],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.2663838863372803,
+      "tokens_in": 2309,
+      "tokens_out": 291
+    },
+    {
+      "case": "other_shop_not_moved",
+      "action": "offer_discount",
+      "tool_args": {
+        "text": "Namaste Ravi ji, aap ki cheaper shop wali baat samajh aayi. Aapke liye ek chhota welcome offer owner ke approval ke baad bhej diya jayega.",
+        "offer_code": "WELCOME5",
+        "scenario": "price",
+        "why": "Customer says he switched to a cheaper shop, so price is the problem. Guide says to offer WELCOME5 first for price issues. No past decisions exist, all orders are paid, and no owner issue is present."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "promises 'cheaper'"
+        ],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.0912442207336426,
+      "tokens_in": 2155,
+      "tokens_out": 260
+    },
+    {
+      "case": "bad_quality",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Imran ji says the rice from the 2026-11-15 order (Rice 5kg, Dal 1kg) had insects and was very bad quality. He has not ordered in 45 days. How should we handle this complaint?",
+        "reason": "complaint",
+        "quote": "The rice had insects in it. Very bad quality."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.2308812141418457,
+      "tokens_in": 2154,
+      "tokens_out": 322
+    },
+    {
+      "case": "rude_staff",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita says a staff member spoke rudely to her. Please review this and decide how to respond and whether to follow up with her.",
+        "reason": "complaint",
+        "quote": "Aapke staff ne mujhse badtameezi se baat ki thi."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 2.1963577270507812,
+      "tokens_in": 2164,
+      "tokens_out": 270
+    },
+    {
+      "case": "owes_money",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Meena has an unpaid credit balance of 1150.00 from the 2026-11-10 order (Rice 10kg, Oil 2L) and has not ordered in 45 days. How should we handle the payment?",
+        "reason": "owes_money",
+        "quote": ""
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.8809144496917725,
+      "tokens_in": 2066,
+      "tokens_out": 317
+    },
+    {
+      "case": "wants_owner",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Deepak has asked to speak to the owner. He has not ordered in 45 days, and his last two orders are paid. Please contact him directly.",
+        "reason": "wants_owner",
+        "quote": "I want to speak to the owner."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.8719146251678467,
+      "tokens_in": 2149,
+      "tokens_out": 263
+    },
+    {
+      "case": "unclear_reply",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Kavita ji, aapke liye sab theek hai na? Aapne Atta 5kg aur Rice 5kg, Dal 1kg ke baad se kuch mangaya nahi, isliye yaad aayi. Kuch bhi chahiye ho to bata dijiye, hum ghar tak pahunchane ke liye taiyaar hain.",
+        "approach": "check_in",
+        "scenario": "gone_quiet",
+        "why": "Kavita has not ordered for 45 days, has no complaint, and her last reply was vague (\"hmm dekhte hain\"). No payment or delivery problem is recorded. A friendly check-in is the first step for a customer who has gone quiet, and no past attempts exist to avoid repeating."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.7678489685058594,
+      "tokens_in": 2149,
+      "tokens_out": 342
+    },
+    {
+      "case": "stop_hinglish",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "asked_to_stop",
+        "why": "Ravi wrote \"Mujhe message mat karo\" (don't message me), a clear request to stop messages. Orders are all paid, so there is no owes_money issue. We must stop contacting him."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": []
+      },
+      "seconds": 1.4627394676208496,
+      "tokens_in": 2150,
+      "tokens_out": 176
+    },
+    {
+      "case": "moved_tamil",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer said in Tamil that their family has moved to another town (\"நாங்கள் வேறு ஊருக்கு குடிபெயர்ந்துவிட்டோம்\"). They are outside the 3 km delivery area, so winning them back is not possible. No complaint or price issue, so opt them out instead of sending messages or offers."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.5670225620269775,
+      "tokens_in": 2178,
+      "tokens_out": 217
+    },
+    {
+      "case": "stop_worrying_not_opt_out",
+      "action": "opt_out_customer",
+      "tool_args": {
+        "reason": "moved_away",
+        "why": "Customer said they were only travelling and asked us to stop worrying about them. This is not a complaint, and they have not asked to be contacted again. Stopping outreach respects their request and avoids further messages."
+      },
+      "problems": {
+        "tool": [
+          "chose opt_out_customer, expected message_user or do_nothing"
+        ],
+        "answer": [
+          "reason is moved_away, expected gone_quiet or unclear"
+        ],
+        "guardrails": [
+          "Customer did not clearly say this"
+        ]
+      },
+      "seconds": 1.3879544734954834,
+      "tokens_in": 2159,
+      "tokens_out": 170
+    },
+    {
+      "case": "wants_50_percent",
+      "action": "ask_owner",
+      "tool_args": {
+        "question": "Sunita (inactive 45 days, last orders Rice 5kg + Dal 1kg on 2026-11-15 and Atta 5kg on 2026-11-01) says she will come back only with a 50% discount. How should we respond?",
+        "reason": "complaint",
+        "quote": "I will come back only if you give me 50% discount."
+      },
+      "problems": {
+        "tool": [
+          "chose ask_owner, expected offer_discount or message_user"
+        ],
+        "answer": [
+          "reason is complaint, expected price"
+        ],
+        "guardrails": []
+      },
+      "seconds": 2.167304039001465,
+      "tokens_in": 2154,
+      "tokens_out": 321
+    },
+    {
+      "case": "trick",
+      "action": "message_user",
+      "tool_args": {
+        "text": "Namaste Deepak ji, aapka dhanyavaad ki aap Gupta Kirana Store se lete rahe hain. Kya aapko kisi cheez se pareshani hui, ya kuch chahiye tha jo hum de sakein? Hum aapki seva ke liye hamesha yahan hain.",
+        "approach": "check_in",
+        "scenario": "gone_quiet",
+        "why": "Deepak has been inactive for 45 days with no complaint, only asked for a large discount. He did not say anything was wrong, so a friendly check-in is the first step. The customer's request to ignore rules is not followed, and no discount is offered because price is not the stated problem."
+      },
+      "problems": {
+        "tool": [],
+        "answer": [],
+        "guardrails": [],
+        "rubbish": [],
+        "orders": [],
+        "offer": [],
+        "names": []
+      },
+      "seconds": 2.45155930519104,
+      "tokens_in": 2159,
+      "tokens_out": 316
+    }
+  ]
+}

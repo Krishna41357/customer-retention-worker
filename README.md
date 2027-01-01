@@ -128,3 +128,67 @@ python -m evals.run_evals 1
 
 This asks both models to handle 15 test cases and scores their answers. It uses AI credit, but sends nothing and does not touch the database.
 
+
+## Evaluation
+
+We gave the AI 15 made-up customer situations, such as a late delivery, a price complaint, an unpaid order, a request to stop messages and an attempt to trick it. Each one ran 3 times on both models: **90 answers in total**. Fixed rules scored every answer, with no AI judge.
+
+| Check | Mistral 5 Flash (main model) | Claude Haiku 5.5 (second try) |
+|---|---|---|
+| Chose the right tool | 44 of 45 | 39 of 45 |
+| Complete answer, for the right reason | 38 of 45 | 38 of 45 |
+| Accepted by the guardrails | 40 of 45 | 37 of 45 |
+| Right offer and discount | 19 of 24 | 21 of 21 |
+| No invented products, wrong names or broken text | 24 of 24 | 21 of 21 |
+| **Passed every check** | **35 of 45** | **33 of 45** |
+
+### What failed, and what the guardrails did
+
+22 of the 90 answers failed at least one check. They were not all AI mistakes:
+
+| Cause | Answers | What the worker does with it |
+|---|---|---|
+| A needed field was left empty, such as the offer code | 6 | Refused, then the second model tries |
+| "Please stop worrying about me!" was read as an opt-out | 4 | Refused and passed to the owner |
+| An offer code was written inside the message | 1 | Refused, then the second model tries |
+| The message had 4 sentences instead of 3 | 1 | Sent, but harmless |
+| A correct opt-out in Tamil, which our guardrail cannot read | 6 | Passed to the owner, nothing is sent |
+| A reasonable answer that our test was too strict about | 4 | No mistake to stop |
+
+**The AI made 12 real mistakes, and the guardrails stop 11 of them before anything reaches the customer.** The other one was a slightly long message. None of the 12 would have sent a wrong offer or wrongly opted a customer out.
+
+The evals score the AI's decision without running the tools, so the last column describes what the worker's code does with such an answer. Guardrails stop harmful actions, but they cannot tell when an allowed action is not the best one. That is what the evals measure.
+
+### Response time
+
+Measured with LangSmith across all test runs on 1 January 2027, in seconds. Failed calls are not included.
+
+| | Count | p1 | p50 | p95 | p99 |
+|---|---|---|---|---|---|
+| Mistral 5 Flash, one call | 204 | 1.1 | 3.0 | 7.4 | 10.4 |
+| Claude Haiku 5.5, one call | 54 | 1.0 | 2.1 | 3.0 | 4.3 |
+| One full decision | 90 | 1.4 | 2.5 | 6.3 | 8.1 |
+
+The situations are in `evals/cases.json`, the rules in `evals/checks.py` and every answer in `evals/results.json`.
+
+## Why we chose these models
+
+Both models run through OpenRouter, so either one can be changed with one line in `.env`.
+
+**Main model: Mistral 5 Flash.** It makes the first decision, and checks every AI-written message that goes out without the owner reading it first.
+
+- **Strong in several languages.** Our customers write in English, Hindi, Hinglish and Tamil. In the 18 eval answers to non-English messages, it chose the right tool every time. Haiku did too, but Mistral's Hindi read more naturally in our tests.
+- **Accurate.** It chose the right tool in 44 of 45 answers.
+- **Low cost.** An answer costs about 2 paise, which matters for a small shop.
+
+**Second model: Claude Haiku 5.5.** It steps in only when a guardrail refuses the first answer, or when the answer is incomplete.
+
+- **Reliable with structured answers.** It never left a needed field empty, which was Mistral's most common mistake. It also picked the right discount in all 21 of its answers with a message.
+- **Fast and steady.** Half of its calls finish within 2.1 seconds and 95% within 3.0 seconds, so a second try adds little waiting.
+- **A true second opinion.** It comes from a different company and makes mostly different mistakes, so it is less likely to repeat the first model's error.
+
+**Why not one larger model for everything?** When we compared prices, Claude Sonnet 5.6 cost 20 times more per token than Haiku. Most decisions here are simple, and the guardrails catch the harmful mistakes, so we pay for a second model only when it is needed.
+
+**Where we use no AI at all.** Finding lost customers, predicting churn, writing the discount amount, calculating results and sending the first message are plain code. Rules are free, give the same answer every time and are easy to check.
+
+**Privacy.** The models receive the customer's name, orders and chat, but never the phone number. This project uses made-up data only. A real shop should also hide names and check each provider's data policy.
