@@ -3,11 +3,19 @@ from datetime import date, datetime
 from threading import Lock
 
 from core.database import SessionLocal
+from guardrails.escalation import get_words
 from guardrails.opt_in import opt_in_returning
-from services.activities import has_new_reply, has_recent_activity, save_activity
+from guardrails.opt_out import asked_to_stop
+from schema.activities import Activity
+from services.activities import (
+    get_open_cases,
+    has_new_reply,
+    has_recent_activity,
+    save_activity,
+)
 from services.customers import get_all_statuses, get_customer, get_customers_to_contact
 from services.messages import get_messages, save_reply
-from workflow.first_message import is_first_contact, send_first_message
+from workflow.first_message import is_first_contact, send_acknowledgement, send_first_message
 from workflow.graph import graph
 
 MAX_CUSTOMERS = 20  # Per audit, so the cost of one run has a limit
@@ -22,6 +30,8 @@ def pick_customers(db):
     picked = []
     for customer in get_customers_to_contact(db):
         customer_id = customer["customer_id"]
+        if get_open_cases(db, customer_id):
+            continue  # The owner is handling this customer
         # Same rule as route, used here so skipped customers don't take up places
         if has_new_reply(db, customer_id) or not has_recent_activity(db, customer_id):
             picked.append(customer)
@@ -103,32 +113,70 @@ def contact_customers():
     return results
 
 
+def needs_acknowledgement(db, customer_id):
+    """True if the owner has this customer's case and the customer wasn't told yet."""
+    cases = get_open_cases(db, customer_id)
+    if not cases or get_customer(db, customer_id).opted_out:
+        return False
+    if any(case.action == "opt_out_customer" for case in cases):
+        return False  # They may have asked us to stop, so stay silent
+    return (
+        db.query(Activity)
+        .filter(
+            Activity.customer_id == customer_id,
+            Activity.scenario == "owner_case",
+            Activity.activity_id > cases[0].activity_id,
+        )
+        .first()
+        is None
+    )
+
+
 def handle_reply(customer_id, text):
-    """Save a customer's reply and let the agent answer it now."""
+    """Save a customer's reply, then let the agent answer it or pass it to the owner."""
     # Saved after the wait, so the reply is always newer than anything an audit just sent
     with work_lock:
         with SessionLocal() as db:
             save_reply(db, customer_id, text)  # ValueError if the customer doesn't exist
-            opted_out = get_customer(db, customer_id).opted_out
-            if opted_out:
-                why = f'Customer wrote after opting out: "{text}"'
-                save_activity(db, customer_id, "ask_owner", "opted_out_reply", why, "needs_owner")
+            reason = None
+            if get_customer(db, customer_id).opted_out:
+                reason = "opted_out_reply"
+            # "Stop" still goes to the agent, so an open case can't delay an opt-out
+            elif get_open_cases(db, customer_id) and not asked_to_stop(" ".join(get_words(text))):
+                reason = "new_message"
+            if reason:
+                save_activity(
+                    db, customer_id, "ask_owner", reason, f'Customer wrote: "{text}"', "needs_owner"
+                )
             db.commit()
-            statuses = {c["customer_id"]: c for c in get_all_statuses(db)}
-        if opted_out:
-            return {"customer_id": customer_id, "result": "owner", "detail": "opted_out_reply"}
 
-        customer = statuses.get(customer_id, {})  # Empty if they never ordered
-        config = {
-            "configurable": {"thread_id": f"reply-{customer_id}-{datetime.now().isoformat()}"},
-            "run_name": f"reply-customer-{customer_id}",
-        }
-        try:
-            state = graph.invoke({
-                "customer_id": customer_id,
-                "status": customer.get("status"),
-                "days_since_last_order": customer.get("days_since_last_order"),
-            }, config)
-        except Exception as error:
-            return report_error(customer_id, error)
-        return summarise(customer_id, state)
+        if reason:
+            result = {"customer_id": customer_id, "result": "owner", "detail": reason}
+        else:
+            result = answer_with_agent(customer_id)
+
+        with SessionLocal() as db:
+            acknowledge = needs_acknowledgement(db, customer_id)
+        if acknowledge:
+            send_acknowledgement(customer_id)
+        return result
+
+
+def answer_with_agent(customer_id):
+    """Run the graph once for this customer."""
+    with SessionLocal() as db:
+        statuses = {c["customer_id"]: c for c in get_all_statuses(db)}
+    customer = statuses.get(customer_id, {})  # Empty if they never ordered
+    config = {
+        "configurable": {"thread_id": f"reply-{customer_id}-{datetime.now().isoformat()}"},
+        "run_name": f"reply-customer-{customer_id}",
+    }
+    try:
+        state = graph.invoke({
+            "customer_id": customer_id,
+            "status": customer.get("status"),
+            "days_since_last_order": customer.get("days_since_last_order"),
+        }, config)
+    except Exception as error:
+        return report_error(customer_id, error)
+    return summarise(customer_id, state)

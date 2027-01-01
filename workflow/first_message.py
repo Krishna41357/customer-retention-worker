@@ -34,4 +34,13 @@ def send_first_message(customer_id):
         name = get_customer(db, customer_id).name
     text = random.choice(MESSAGES).format(name=name, shop=SHOP_NAME)
     why = "First contact, so a ready-made check-in was sent without AI"
-    message_user(customer_id, text, "gone_quiet", why, ready_made=True)
+    message_user(customer_id, text, "check_in", "gone_quiet", why, ready_made=True)
+
+
+def send_acknowledgement(customer_id):
+    """Tell the customer their message reached the owner. Uses no AI."""
+    with SessionLocal() as db:
+        name = get_customer(db, customer_id).name
+    text = f"Dhanyavaad {name} ji, aapka message mil gaya. Humne ise dukaan ke owner tak pahuncha diya hai."
+    why = "Told the customer that the owner has their message"
+    message_user(customer_id, text, None, "owner_case", why, ready_made=True)
