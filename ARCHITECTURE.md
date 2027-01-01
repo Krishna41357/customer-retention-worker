@@ -16,11 +16,15 @@ flowchart TD
     G --> T[Tools with guardrails]
     F --> T
     T --> DB[(Postgres)]
+    T -.->|message_user, approved discounts| MSG[Message to the customer<br/>WhatsApp or SMS, planned]
+    MSG -.->|customer writes back| R
     T -->|discounts, complaints, debts| OW
     OW -->|approve, reject, close| DB
     G <-->|progress after every step| CP[(Checkpoints)]
     DB --> M[Metrics: GET /results]
 ```
+
+Dashed lines are planned. Today, sending is simulated: the message is saved in Postgres, and replies come in through the API. A real WhatsApp or SMS service would be called in one place, `send_message` in `services/messages.py`.
 
 The 9 am job only saves the day's metrics. It does not go through the orchestrator.
 
