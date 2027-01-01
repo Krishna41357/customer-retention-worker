@@ -2,6 +2,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import func
 
+from schema.activities import Activity
 from schema.messages import Message
 from schema.metrics import DailyMetrics
 from schema.orders import Order
@@ -67,6 +68,40 @@ def get_recovery(db):
         "finished_and_recovered": len(finished & recovered),
         "recovery_percent": percent(len(finished & recovered), len(finished)),
     }
+
+
+def get_what_worked(db, at_least=1):
+    """How often each action brought customers back, per situation. Discounts go by their code."""
+    sent = {}
+    for a in db.query(Activity).filter(Activity.status == "sent").all():
+        # An approved draft was sent when the owner said yes, not when it was written
+        sent_at = a.owner_decided_at or a.created_at
+        tried = a.offer_code or a.approach
+        sent.setdefault(a.customer_id, []).append((sent_at, a.scenario, tried))
+    orders = {}
+    for order in db.query(Order).filter(Order.customer_id.in_(sent)).all():
+        orders.setdefault(order.customer_id, []).append(order.ordered_at)
+
+    cutoff = datetime.now(timezone.utc) - RECOVERY_WINDOW
+    counts = {}
+    for customer_id, actions in sent.items():
+        actions.sort(key=lambda action: action[0])
+        for i, (sent_at, scenario, tried) in enumerate(actions):
+            if sent_at > cutoff or not tried:
+                continue  # Too early to judge, as in get_recovery
+            # An order counts for the last thing we sent before it, not for everything earlier
+            end = sent_at + RECOVERY_WINDOW
+            if i + 1 < len(actions):
+                end = min(end, actions[i + 1][0])
+            count = counts.setdefault((scenario, tried), [0, 0])
+            count[0] += 1
+            count[1] += any(sent_at < ordered_at <= end for ordered_at in orders.get(customer_id, []))
+
+    return [
+        {"scenario": scenario, "tried": tried, "times": times, "came_back_percent": percent(back, times)}
+        for (scenario, tried), (times, back) in sorted(counts.items())
+        if times >= at_least
+    ]
 
 
 def save_metrics(db):

@@ -49,7 +49,9 @@ def has_new_reply(db, customer_id):
     return last_activity is None or last_reply > last_activity
 
 
-def save_activity(db, customer_id, action, scenario, why, status, draft=None, offer_code=None):
+def save_activity(
+    db, customer_id, action, scenario, why, status, draft=None, offer_code=None, approach=None
+):
     db.add(Activity(
         customer_id=customer_id,
         action=action,
@@ -58,6 +60,7 @@ def save_activity(db, customer_id, action, scenario, why, status, draft=None, of
         status=status,
         draft=draft,
         offer_code=offer_code,
+        approach=approach,
     ))
 
 
@@ -122,3 +125,24 @@ def reject(db, activity_id):
     activity = get_one_waiting(db, activity_id)
     activity.status = "rejected"
     activity.owner_decided_at = func.now()
+
+
+def get_open_cases(db, customer_id=None):
+    """Activities the owner still has to handle, oldest first."""
+    query = db.query(Activity).filter(Activity.status == "needs_owner")
+    if customer_id is not None:
+        query = query.filter(Activity.customer_id == customer_id)
+    return query.order_by(Activity.activity_id).all()
+
+
+def close_case(db, case_id, note):
+    """Close this case and the customer's older ones. Newer messages stay open."""
+    case = db.get(Activity, case_id)
+    if case is None or case.status != "needs_owner":
+        raise ValueError("Case is not open")
+    for activity in get_open_cases(db, case.customer_id):
+        if activity.activity_id <= case_id:
+            activity.status = "resolved"
+            activity.owner_decided_at = func.now()
+    if note:
+        case.why += f" Owner's answer: {note}"  # The AI sees this in past_decisions
