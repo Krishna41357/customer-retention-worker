@@ -3,9 +3,9 @@ from pydantic import BaseModel, Field
 
 from core.database import get_db
 from schema.metrics import DailyMetrics
-from services.activities import approve, get_waiting, reject
+from services.activities import approve, close_case, get_open_cases, get_waiting, reject
 from services.customers import get_customer
-from services.metrics import get_churn, get_recovery
+from services.metrics import get_churn, get_recovery, get_what_worked
 from workflow.orchestrator import handle_reply, run_audit
 
 router = APIRouter()
@@ -26,7 +26,12 @@ def run():
 def results(db=Depends(get_db)):
     """Today's live numbers, and one saved row per day, newest first."""
     history = db.query(DailyMetrics).order_by(DailyMetrics.metric_date.desc()).limit(30).all()
-    return {"churn": get_churn(db), "recovery": get_recovery(db), "history": history}
+    return {
+        "churn": get_churn(db),
+        "recovery": get_recovery(db),
+        "what_worked": get_what_worked(db),
+        "history": history,
+    }
 
 
 class Decision(BaseModel):
@@ -72,3 +77,33 @@ def reply(customer_id: int, body: Reply):
         return handle_reply(customer_id, body.text)
     except ValueError as error:
         raise HTTPException(404, str(error))
+
+
+class Answer(BaseModel):
+    note: str = Field("", max_length=500)
+
+
+@router.get("/cases")
+def cases(db=Depends(get_db)):
+    """One open case per customer, with everything the owner should know."""
+    result = {}
+    for activity in get_open_cases(db):
+        case = result.setdefault(activity.customer_id, {
+            "customer_id": activity.customer_id,
+            "customer": get_customer(db, activity.customer_id).name,
+            "details": [],
+        })
+        case["case_id"] = activity.activity_id  # The newest one, used to close the case
+        case["details"].append(activity.why)
+    return list(result.values())
+
+
+@router.post("/cases/{case_id}/close")
+def close(case_id: int, answer: Answer, db=Depends(get_db)):
+    """The owner has solved it. The note tells the agent what was decided."""
+    try:
+        close_case(db, case_id, answer.note)
+    except ValueError as error:
+        raise HTTPException(409, str(error))
+    db.commit()
+    return {"case_id": case_id, "status": "resolved"}
