@@ -9,7 +9,10 @@ from services.activities import (
 )
 from services.customers import get_customer
 from services.messages import get_messages
+from services.metrics import get_what_worked
 from services.orders import get_orders
+
+ENOUGH_CASES = 10  # Fewer than this could be luck, so the AI doesn't see it
 
 
 def route(state: AgentState):
@@ -33,6 +36,7 @@ def route(state: AgentState):
             "orders": get_orders(db, customer_id),
             "messages": get_messages(db, customer_id),
             "activities": get_activities(db, customer_id),
+            "what_worked": get_what_worked(db, ENOUGH_CASES),
             "last_activity_id": get_last_activity_id(db, customer_id),
             "skip_reason": skip_reason,
             "feedback": "",

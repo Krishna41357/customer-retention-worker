@@ -11,7 +11,7 @@ from tools.offer_discount import OFFERS
 
 # The values each tool needs. customer_id is missing on purpose: act adds it, never the AI
 TOOL_FIELDS = {
-    "message_user": ["text", "scenario", "why"],
+    "message_user": ["text", "approach", "scenario", "why"],
     "offer_discount": ["text", "offer_code", "scenario", "why"],
     "ask_owner": ["question", "reason", "quote"],
     "do_nothing": ["scenario", "why"],
@@ -20,7 +20,8 @@ TOOL_FIELDS = {
 
 TOOL_GUIDE = """
 ## Tools
-- message_user: send a check-in, apology or question. Fill text.
+- message_user: send a check-in, apology or question. Fill text and approach.
+  approach is the main thing the message does: apology, reassurance, question, information or check_in.
 - offer_discount: offer a discount, the owner approves it first. Fill text and offer_code.
 - ask_owner: a genuine problem only the owner can solve. Fill question, reason and quote.
   reason is complaint, conflicting_info, owes_money or wants_owner. quote can be empty for owes_money.
@@ -29,12 +30,15 @@ TOOL_GUIDE = """
   reason is asked_to_stop or moved_away.
 Always fill scenario and why. Leave the other fields empty."""
 
+APPROACHES = ["apology", "reassurance", "question", "information", "check_in"]
+
 
 class Choice(BaseModel):
     action: Literal[tuple(TOOL_FIELDS)]  # type: ignore
     scenario: Literal[tuple(SCENARIOS)]  # type: ignore
     why: str
     text: str = ""
+    approach: Literal[("", *APPROACHES)] = ""  # type: ignore
     offer_code: Literal[("", *OFFERS)] = ""  # type: ignore
     question: str = ""
     reason: str = ""
@@ -51,6 +55,7 @@ def think(state: AgentState):
         "last_orders": state["orders"][:5],  # Newest first
         "chat": state["messages"][-10:],  # Oldest first
         "past_decisions": state["activities"],
+        "what_worked": state.get("what_worked", []),  # All customers together
     }
     ask = ask_small_model
     if state["attempts"] > 0:
