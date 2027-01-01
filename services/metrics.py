@@ -1,8 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import func
 
 from schema.messages import Message
+from schema.metrics import DailyMetrics
 from schema.orders import Order
 from services.customers import get_all_statuses
 
@@ -66,3 +67,10 @@ def get_recovery(db):
         "finished_and_recovered": len(finished & recovered),
         "recovery_percent": percent(len(finished & recovered), len(finished)),
     }
+
+
+def save_metrics(db):
+    """Save today's numbers. If today already has a row, it is kept as it is."""
+    today = date.today()
+    if db.get(DailyMetrics, today) is None:
+        db.add(DailyMetrics(metric_date=today, **get_churn(db), **get_recovery(db)))
