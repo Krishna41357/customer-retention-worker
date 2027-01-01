@@ -49,7 +49,7 @@ def has_new_reply(db, customer_id):
     return last_activity is None or last_reply > last_activity
 
 
-def save_activity(db, customer_id, action, scenario, why, status, draft=None):
+def save_activity(db, customer_id, action, scenario, why, status, draft=None, offer_code=None):
     db.add(Activity(
         customer_id=customer_id,
         action=action,
@@ -57,6 +57,7 @@ def save_activity(db, customer_id, action, scenario, why, status, draft=None):
         why=why,
         status=status,
         draft=draft,
+        offer_code=offer_code,
     ))
 
 
@@ -114,7 +115,10 @@ def approve(db, activity_id):
         raise ValueError("Activity has no draft to send")
     send_message(db, activity.customer_id, activity.draft)
     activity.status = "sent"
+    activity.owner_decided_at = func.now()
 
 
 def reject(db, activity_id):
-    get_one_waiting(db, activity_id).status = "rejected"
+    activity = get_one_waiting(db, activity_id)
+    activity.status = "rejected"
+    activity.owner_decided_at = func.now()

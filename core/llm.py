@@ -14,7 +14,7 @@ def ask(model_setting, instructions, text, schema):
         base_url="https://openrouter.ai/api/v1",
         timeout=20,
         max_retries=1,
-        max_tokens=1000,
+        max_tokens=3000,
     )
     form = model.with_structured_output(schema, method="function_calling")
     return form.invoke([("system", instructions), ("human", text)])

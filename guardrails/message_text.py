@@ -5,6 +5,12 @@ PERCENT = re.compile(r"(\d+(?:\.\d+)?)?\s*(?:%|٪|per ?cent|\bpct\b|प्रत
 MONEY = re.compile(r"₹|\brs\b|\brs\.?\s*\d|\binr\b|\brupees?\b|\brupaye?\b|रुप|रु\.|\d\s*/-|\d\s*off\b")
 # A word followed by digits looks like an offer code, for example WELCOME5
 CODE = re.compile(r"\b[a-z]{3,}\d+\b")
+# A customer could be tricked into paying or logging in somewhere, so we never send any of these
+CONTACT = re.compile(
+    r"@"  # UPI ids and emails
+    r"|https?:|www\.|\b[a-z0-9-]+\.(com|in|org|net|shop|link|ly|me)\b"  # Links
+    r"|\d(?:[\s().-]*\d){9,}"  # Phone numbers: 10 or more digits. Dates have only 8
+)
 
 
 def normalize(text):
@@ -14,8 +20,11 @@ def normalize(text):
 
 
 def check_text(text, offer_code=None, percent=None):
-    """Raises ValueError if the message has numbers that did not come from our code."""
+    """Raises ValueError for contact details, or numbers that did not come from our code."""
     text = normalize(text)
+
+    if CONTACT.search(text):
+        raise ValueError("Do not include links, UPI ids, emails or phone numbers")
 
     if MONEY.search(text):
         raise ValueError("Do not mention money amounts")
